@@ -1,0 +1,40 @@
+# Downloads BEA's latest Section 2 underlying-detail workbook and rebuilds data/*.csv.
+# BEA updates Table 2.4.5U with each monthly Personal Income and Outlays release,
+# usually in the last week of the month, so this runs on the 3rd (UTC). The build
+# fails, and nothing is committed, if the table changes shape or any parent stops
+# matching the sum of its parts.
+name: update
+on:
+  schedule:
+    - cron: "23 6 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Fetch the latest BEA workbook
+        run: python3 scripts/fetch.py
+      - name: Build CSVs and run checks
+        run: python3 scripts/build.py
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Monthly refresh: BEA release of $(grep -m1 lastModified archive/sources.json | cut -d'"' -f4)"
+          git push
