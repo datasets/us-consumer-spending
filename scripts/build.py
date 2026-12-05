@@ -23,6 +23,18 @@ os.chdir(ROOT)
 wb = openpyxl.load_workbook("archive/Section2All_xls.xlsx", read_only=True)
 
 
+# Series that stop before the last period: tenant-occupied stationary homes and
+# tenant landlord durables, replaced from 2002 by one combined line (see check_sums).
+DISCONTINUED = {"DTSPRC", "DTLDRC"}
+
+
+def next_period(first, i):
+    if "M" in first:
+        y, m = int(first[:4]), int(first[5:]) - 1 + i
+        return f"{y + m // 12}M{m % 12 + 1:02d}"
+    return str(int(first) + i)
+
+
 def read_sheet(name, title, unit):
     rows = list(wb[name].iter_rows(values_only=True))
     if rows[0][0] != title:
@@ -50,6 +62,20 @@ def read_sheet(name, title, unit):
         lines.append({"line": int(r[0]), "raw": r[1], "code": r[2], "section": section, "values": values})
     if [l["line"] for l in lines] != list(range(1, len(lines) + 1)):
         sys.exit(f"{name}: line numbers not 1..n")
+    # Periods run without gaps, and each series has no holes: once a line starts it
+    # has a value every period to the end, except the series BEA discontinued.
+    if periods != [next_period(periods[0], i) for i in range(len(periods))]:
+        sys.exit(f"{name}: periods are not consecutive")
+    for l in lines:
+        have = [p in l["values"] for p in periods]
+        if not any(have):
+            continue
+        start = have.index(True)
+        end = len(have) - 1 - have[::-1].index(True)
+        if not all(have[start:end + 1]):
+            sys.exit(f"{name} line {l['line']}: gap in the series")
+        if end != len(have) - 1 and l["code"] not in DISCONTINUED:
+            sys.exit(f"{name} line {l['line']}: series stops at {periods[end]}")
     return lines, periods, published
 
 
@@ -102,8 +128,10 @@ for l in annual:
 
 by_line = {l["line"]: l for l in annual}
 for other, what in [(monthly, "monthly"), (real, "chained-dollar")]:
+    if len(other) != len(annual):
+        sys.exit(f"{what}: {len(other)} lines, annual has {len(annual)}")
     for a, b in zip(annual, other):
-        if a["raw"].strip().rstrip("\\12") != b["raw"].strip().rstrip("\\12"):
+        if a["raw"] != b["raw"] and clean(a["raw"]) != clean(b["raw"]):
             sys.exit(f"{what} line {a['line']} label differs: {b['raw']!r}")
         if what == "monthly" and a["code"] != b["code"]:
             sys.exit(f"monthly line {a['line']}: series {b['code']} != {a['code']}")
@@ -152,6 +180,19 @@ for l in annual:
 real_by_line = {l["line"]: l for l in real}
 
 
+# Annual totals should be the average of the monthly annual rates, within rounding.
+mvals = {l["line"]: l["values"] for l in monthly}
+worst_am = 0
+for l in annual:
+    for y, v in l["values"].items():
+        ms = [mvals[l["line"]].get(f"{y}M{i:02d}") for i in range(1, 13)]
+        if None in ms:
+            sys.exit(f"line {l['line']} {y}: annual value but monthly values missing")
+        gap = abs(sum(ms) / 12 - v)
+        worst_am = max(worst_am, gap)
+        if gap > 2:
+            sys.exit(f"line {l['line']} {y}: annual {v} but monthly average {sum(ms) / 12:.1f}")
+
 def num(v):
     return str(int(v)) if float(v).is_integer() else repr(v)
 
@@ -190,19 +231,6 @@ for m in months:
         if m in l["values"]:
             rows.append([f"{m[:4]}-{m[5:]}", l["line"], num(l["values"][m])])
 write("data/us-consumer-spending-monthly.csv", ["month", "line", "million_usd_annual_rate"], rows)
-
-# Annual totals should be the average of the monthly annual rates, within rounding.
-mvals = {l["line"]: l["values"] for l in monthly}
-worst_am = 0
-for l in annual:
-    for y, v in l["values"].items():
-        ms = [mvals[l["line"]].get(f"{y}M{i:02d}") for i in range(1, 13)]
-        if None in ms:
-            continue
-        gap = abs(sum(ms) / 12 - v)
-        worst_am = max(worst_am, gap)
-        if gap > 2:
-            sys.exit(f"line {l['line']} {y}: annual {v} but monthly average {sum(ms) / 12:.1f}")
 
 last = years[-1]
 if last < "2025":

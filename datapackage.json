@@ -272,7 +272,7 @@
     {
       "name": "leisure-2025",
       "title": "What Americans spent on leisure in 2025",
-      "description": "Spending in 2025, billions of dollars. Gambling, counted after winnings are paid back, took $214 billion: more than cinema, live shows, spectator sports and museums together ($130 billion), and second only to alcohol bought in shops. Cinema took $12 billion.",
+      "description": "Spending in 2025, billions of dollars. Gambling, counted after winnings are paid back, took $214 billion: more than cinema, live shows, spectator sports, museums and libraries together ($130 billion). Of the categories shown, only alcohol bought in shops took more. Cinema took $12 billion.",
       "resourceName": "leisure-spending-2025",
       "specType": "plot",
       "spec": {
@@ -306,8 +306,8 @@
     },
     {
       "name": "streaming-vs-cinema",
-      "title": "Streaming overtook cinema in 2015",
-      "description": "Spending on video streaming and rental against cinema tickets, billions of current dollars. Streaming passed cinema in 2015 and by 2025 was five times as big: $59 billion against $12 billion. Cinema is still below its 2019 level of $14 billion.",
+      "title": "Streaming and rental overtook cinema in 2015",
+      "description": "Spending on video streaming and rental against cinema tickets, billions of current dollars. Streaming and rental passed cinema in 2015 and by 2025 were five times as big: $59 billion against $12 billion. Cinema is still below its 2019 level of $14 billion.",
       "resourceName": "streaming-vs-cinema",
       "specType": "plot",
       "spec": {
@@ -361,7 +361,7 @@
               {
                 "year": 2021,
                 "v": 56,
-                "label": "Streaming: $59bn in 2025"
+                "label": "Streaming and rental: $59bn"
               }
             ],
             "x": "year",
@@ -406,7 +406,7 @@
     {
       "name": "goods-vs-services",
       "title": "Services now take two-thirds of US consumer spending",
-      "description": "Goods and services as shares of everything Americans spend. Services were 46% in 1959, overtook goods in 1970 and reached 69% in 2025. Rent, health care, restaurant meals, insurance and other services now outweigh goods more than two to one.",
+      "description": "Goods and services as shares of all US consumer spending. Services were 46% in 1959, overtook goods in 1970 and reached 69% in 2025. Rent, health care, restaurant meals, insurance and other services now outweigh goods more than two to one.",
       "resourceName": "goods-vs-services",
       "specType": "plot",
       "spec": {
