@@ -6,11 +6,11 @@ This dataset makes comparisons like that possible across almost everything house
 
 - **Gambling outspends going out.** Gambling took $214 billion in 2025, against $130 billion for cinema, live entertainment, spectator sports, museums and libraries combined. Casinos took three-quarters of it.
 - **Streaming has left cinema behind.** Americans spent $59 billion on video streaming and rental in 2025, five times the $12 billion they spent on cinema tickets. Streaming and rental overtook cinema in 2015, and cinema is still below its 2019 level of $14 billion.
-- **Live shows have boomed since the pandemic.** Spending on concerts, theatre and other live entertainment rose from $39 billion in 2019 to $57 billion in 2025.
+- **Live shows have grown since the pandemic; cinema has shrunk.** Spending on concerts, theatre and other live entertainment rose from $39 billion in 2019 to $57 billion in 2025, about 15% more after inflation. Cinema spending fell by about a third after inflation.
 - **Health care's share has more than tripled.** It took 5% of consumer spending in 1959 and 17% in 2025, close to housing and utilities (18%).
 - **Services overtook goods in 1970** and now take 69% of consumer spending, up from 46% in 1959.
 
-Figures are in current dollars, not adjusted for inflation; comparisons within a year are unaffected.
+Figures are in current dollars, not adjusted for inflation; comparisons within a year, such as which of two things is bigger, are unaffected. For change over time, `chained_2017_million_usd` gives inflation-adjusted values from 2007.
 
 ## Data
 
