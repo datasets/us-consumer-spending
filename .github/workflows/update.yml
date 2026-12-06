@@ -28,7 +28,6 @@ jobs:
       - name: Build CSVs and run checks
         run: python3 scripts/build.py
       - uses: datasets/datapressr/.github/actions/data-gate@main
-
       - name: Commit if the data changed
         run: |
           if git diff --quiet -- data/; then
