@@ -1,7 +1,7 @@
 {
   "name": "us-consumer-spending",
   "title": "US Consumer Spending by Category",
-  "description": "What Americans spend each year on about 400 kinds of goods and services, from rent to streaming, on one basis since 1959. In 2025 they spent more on gambling, after winnings, than on cinema, live shows, sport and museums combined.",
+  "description": "Americans spent $214 billion on gambling in 2025, after winnings, more than on cinema, live shows, spectator sports and museums combined. What Americans spend each year on about 400 kinds of goods and services, from rent to streaming, since 1959, from the US Bureau of Economic Analysis.",
   "status": "monitored",
   "licenses": [
     {
@@ -271,7 +271,7 @@
   "views": [
     {
       "name": "leisure-2025",
-      "title": "What Americans spent on leisure in 2025",
+      "title": "Americans spend more on gambling than on cinema, live shows, sport and museums combined",
       "description": "Spending in 2025, billions of dollars. Gambling, counted after winnings are paid back, took $214 billion: more than cinema, live shows, spectator sports, museums and libraries together ($130 billion). Of the categories shown, only alcohol bought in shops took more. Cinema took $12 billion.",
       "resourceName": "leisure-spending-2025",
       "specType": "plot",
@@ -279,7 +279,11 @@
         "height": 460,
         "marginLeft": 250,
         "x": {
-          "label": "$ billion, 2025"
+          "label": "$ billion, 2025",
+          "domain": [
+            0,
+            260
+          ]
         },
         "y": {
           "label": null
