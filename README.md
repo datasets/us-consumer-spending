@@ -12,6 +12,10 @@ This dataset makes comparisons like that possible across almost everything house
 
 Figures are in current dollars, not adjusted for inflation; comparisons within a year, such as which of two things is bigger, are unaffected. For change over time, `chained_2017_million_usd` gives inflation-adjusted values from 2007.
 
+## Stories from this data
+
+- [Americans lose more on gambling than they spend on shows, sport, film and museums](https://datahub.io/blog/americans-gambling-losses): In 2025 Americans' gambling losses came to about $630 a head, against $380 for live shows, spectator sport, cinema and museums put together.
+
 ## Data
 
 - `data/us-consumer-spending.csv`: the main table, one row per year and category, 1959-2025 (about 25,000 rows). Columns:
