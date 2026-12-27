@@ -1,4 +1,4 @@
-In 2025 Americans spent $214 billion on gambling after their winnings were paid back: more than on cinema, live shows, spectator sports, museums and libraries put together ($130 billion). Of the leisure spending shown in the first chart, only alcohol bought in shops took more.
+In 2025 Americans spent $214 billion on legal gambling after their winnings were paid back: more than on cinema, live shows, spectator sports, museums and libraries put together ($130 billion). Of the leisure spending shown in the first chart, only alcohol bought in shops took more.
 
 This dataset makes comparisons like that possible across almost everything households spend money on. It gives the official US figures for consumer spending broken into about 400 categories, from rent and groceries to streaming, pet care and lottery tickets, every year since 1959 and every month, all measured the same way. Each category records the one it belongs to, so the full tree can be rebuilt: streaming is part of audio-video services, which is part of recreation services, and so on up to the total of $21 trillion. The figures come from the US Bureau of Economic Analysis (BEA).
 
