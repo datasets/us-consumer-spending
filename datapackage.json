@@ -273,40 +273,117 @@
       "name": "leisure-2025",
       "title": "Americans spend more on gambling than on cinema, live shows, sport and museums combined",
       "description": "Spending in 2025, billions of dollars. Gambling, counted after winnings are paid back, took $214 billion: more than cinema, live shows, spectator sports, museums and libraries together ($130 billion). Of the categories shown, only alcohol bought in shops took more. Cinema took $12 billion.",
-      "resourceName": "leisure-spending-2025",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "height": 460,
-        "marginLeft": 250,
-        "x": {
-          "label": "$ billion, 2025",
-          "domain": [
-            0,
-            260
-          ]
-        },
-        "y": {
-          "label": null
-        },
-        "marks": [
+        "width": "container",
+        "height": 576,
+        "transform": [
           {
-            "type": "barX",
-            "x": "billion_usd",
-            "y": "category",
-            "fill": "colour",
-            "sort": "billion_usd"
+            "filter": "isValid(datum.billion_usd) && datum.billion_usd !== ''"
           },
           {
-            "type": "text",
-            "x": "billion_usd",
-            "y": "category",
-            "text": "label",
-            "textAnchor": "start",
-            "dx": 4,
-            "stroke": "#374151"
+            "calculate": "toNumber(datum.billion_usd)",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v, '$.0f') + ' bn'",
+            "as": "t"
+          },
+          {
+            "calculate": "0",
+            "as": "zero"
           }
-        ]
-      }
+        ],
+        "encoding": {
+          "y": {
+            "field": "category",
+            "type": "nominal",
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": 12,
+              "yOffset": 8
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    284.1
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "indexof(datum.category,'ambling') >= 0",
+                  "value": "#f97316"
+                },
+                "value": "#9ca3af"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -7,
+              "fontSize": 13,
+              "color": "#111827",
+              "limit": 520
+            },
+            "encoding": {
+              "x": {
+                "field": "zero",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "category"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "dy": 8,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        }
+      },
+      "resources": [
+        "leisure-spending-2025"
+      ]
     },
     {
       "name": "streaming-vs-cinema",
